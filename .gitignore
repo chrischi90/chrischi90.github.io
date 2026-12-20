@@ -1,0 +1,6 @@
+# Installed gems and generated files
+/vendor/
+/_site/
+/.jekyll-cache/
+/.sass-cache/
+.DS_Store
