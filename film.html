@@ -1,0 +1,19 @@
+---
+layout: default
+title: Film
+description: Films and series directed by Chris Chi, including the short film Grieving and the web series Flash in the Pan!
+image: /assets/img/films/grieving-poster.jpg
+own_contact: true
+---
+<div class="wrap"><h1 class="page-title">Film</h1></div>
+
+{% for film in site.data.films %}{% include film.html film=film %}{% endfor %}
+
+<section class="contact" aria-labelledby="contact-title">
+  <img src="{{ '/assets/img/directing-monitor.jpg' | relative_url }}" width="1600" height="1377" alt="Chris, wearing a headset, watches a take of Grieving on a monitor, seen over a crew member’s shoulder." loading="lazy">
+  <div class="contact-body">
+    <h2 id="contact-title">Say hello</h2>
+    <p>If you have a script, a series or a project that needs a director, I’d like to hear about it.</p>
+    {% include links.html %}
+  </div>
+</section>

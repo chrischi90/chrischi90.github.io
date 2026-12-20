@@ -1,0 +1,48 @@
+{% assign film = include.film %}
+{% if film.player == "vimeo" %}{% assign watch = "https://vimeo.com/" | append: film.video %}{% else %}{% assign watch = "https://www.youtube.com/watch?v=" | append: film.video %}{% endif %}
+<section class="film theme-{{ film.theme }}" id="{{ film.slug }}" aria-labelledby="{{ film.slug }}-title">
+  <div class="wrap">
+    <div class="screen" data-screen>
+      <a class="poster" href="{{ watch }}" data-player="{{ film.player }}" data-video="{{ film.video }}" data-title="{{ film.title }}" rel="noopener" target="_blank">
+        <img src="{{ film.image | relative_url }}" alt="{{ film.alt }}" width="1280" height="720" loading="lazy">
+        <span class="play">Play {% if film.episodes %}episode 1{% else %}film{% endif %}</span>
+      </a>
+    </div>
+
+    <div class="film-body">
+      <div>
+        <h2 id="{{ film.slug }}-title">{{ film.title }}</h2>
+        <p class="film-kind">{{ film.kind }}<br>{{ film.role }}</p>
+      </div>
+      <div>
+        <p class="logline">{{ film.logline }}</p>
+        <p class="links">{% for link in film.links %}<a href="{{ link.url }}" rel="noopener" target="_blank">{{ link.label }}</a>{% endfor %}</p>
+      </div>
+    </div>
+
+    {% if film.episodes %}
+    <ol class="episodes">
+      {% for ep in film.episodes %}
+      <li>
+        <a href="https://www.youtube.com/watch?v={{ ep.video }}" data-player="youtube" data-video="{{ ep.video }}" data-title="{{ film.title }} episode {{ forloop.index }}: {{ ep.title }}" rel="noopener" target="_blank">
+          <img src="{{ ep.image | relative_url }}" alt="" width="640" height="360" loading="lazy">
+          <span>{{ forloop.index }}. {{ ep.title }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+
+    <div class="film-facts">
+      <dl class="credits">
+        {% for c in film.credits %}<div><dt>{{ c[0] }}</dt><dd>{{ c[1] }}</dd></div>{% endfor %}
+      </dl>
+      {% if film.honors %}
+      <dl class="credits">
+        {% for h in film.honors %}<div><dt>{{ h[1] }}</dt><dd>{{ h[0] }}</dd></div>{% endfor %}
+        <div><dt>Official selection</dt><dd>{{ film.festivals | join: ", " }}</dd></div>
+      </dl>
+      {% endif %}
+    </div>
+  </div>
+</section>

@@ -1,23 +1,17 @@
-# Dependencies
-markdown:         kramdown
-highlighter:      rouge
-
-# Permalinks
-permalink:        pretty
-
-# Setup
 title:            Chris Chi
-tagline:          ''
-description:      ''
+description:      Chris Chi is a software engineer for The New York Times and a filmmaker based out of Philadelphia.
 url:              https://www.chrischi.me
-baseurl:          /
+baseurl:          ""
+email:            chrischi90@gmail.com
 
 author:
-  name:           'Mark Otto'
-  url:            https://twitter.com/mdo
+  name:           Chris Chi
 
-# Custom vars
-version:          2.1.0
+markdown:         kramdown
+permalink:        pretty
 
-github:
-  repo:           https://github.com/poole/hyde
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE.md
+  - vendor

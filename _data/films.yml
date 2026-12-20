@@ -1,0 +1,68 @@
+# Directing work, in the order it appears on the page.
+# To add a project, copy a block. `theme` picks the section colours (see site.css).
+# `player` is "vimeo" or "youtube"; `video` is the ID from the link.
+
+- title: Grieving
+  slug: grieving
+  theme: grieving
+  kind: Short film, 18 min
+  role: Writer and director
+  logline: "An aspiring actress is pushed to her limits when she lands an unconventional role helping grieving clients mourn their departed."
+  player: vimeo
+  video: "900281907"
+  image: /assets/img/films/grieving-poster.jpg
+  alt: "Grieving poster: Diane looks up from the bottom of a spiral staircase, surrounded by 14 film festival laurels."
+  links:
+    - label: Watch on Vimeo
+      url: https://vimeo.com/900281907
+    - label: Watch on Film Shortage
+      url: https://www.youtube.com/watch?v=Qnqe_VEbXFc
+  credits:
+    - [Starring, "Anna Takayo, Brent Michal, Rob Hunt"]
+    - [Producer, Megan Duffey]
+    - [Photography, Jacob Mallin]
+    - [Editor, Sammy Yoon]
+    - [Music, Corbett Blair]
+  honors:
+    - [Georgia Shorts Film Festival, Award winner]
+    - [Flickers’ Rhode Island International Film Festival, Semi-finalist]
+  festivals:
+    - San Diego International
+    - San Diego Asian
+    - Catalina
+    - Anchorage International
+    - Greenpoint
+    - Micheaux
+    - Waco Independent
+    - Macon
+    - Richmond International
+    - Manhattan
+    - FirstGlance Philadelphia
+    - Retrospective of Jupiter
+
+- title: Flash in the Pan!
+  slug: flash-in-the-pan
+  theme: flash
+  kind: Web series, six episodes, 2025
+  role: Director
+  logline: "Samantha’s day goes from bad to worse, forcing her to do the one thing she never expected to do at 35: move back home."
+  player: youtube
+  video: 09yOiOi3VZk
+  image: /assets/img/films/flash-in-the-pan.jpg
+  alt: "Samantha, in sunglasses and a red sequined jersey, leans on her mother’s shoulder in the back seat of a car."
+  links:
+    - label: Full series on YouTube
+      url: https://www.youtube.com/playlist?list=PLGZCS8xFiUHH2pTdrjkOsO6iv--bYSapA
+  credits:
+    - [Created by, Samantha and Tommy Gongol]
+    - [Producers, Megan Duffey and Tom Carman]
+    - [Photography, Adam Hribar]
+    - [Editor, Katie Colosimo]
+    - [Music, Samantha Gongol]
+  episodes:
+    - { title: "Flash in the Pan!", video: 09yOiOi3VZk, image: /assets/img/films/flash-e1.jpg }
+    - { title: "Do-Si-Dough", video: L8yd8ZeThks, image: /assets/img/films/flash-e2.jpg }
+    - { title: "No Press Is Bad Press", video: 5QKaojlOrHo, image: /assets/img/films/flash-e3.jpg }
+    - { title: "When Moms Try to Help", video: VN_PbAtwLcg, image: /assets/img/films/flash-e4.jpg }
+    - { title: "When You’re Hot You’re Hot", video: MCmlc9N5Eek, image: /assets/img/films/flash-e5.jpg }
+    - { title: "Splash in the Pan!", video: bAPdOTs4rRk, image: /assets/img/films/flash-e6.jpg }

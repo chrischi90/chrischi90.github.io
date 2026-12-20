@@ -1,15 +1,23 @@
 <!DOCTYPE html>
-<html lang="en-us">
-
-  {% include head.html %}
-
-  <body>
-
-    {% include sidebar.html %}
-
-    <div class="content container">
-      {{ content }}
-    </div>
-
-  </body>
+<html lang="en">
+{% include head.html %}
+<body{% if page.url == "/engineering/" %} class="light"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="top-name" href="{{ '/' | relative_url }}">Chris Chi</a>
+    <nav aria-label="Main">
+      <a href="{{ '/film/' | relative_url }}"{% if page.url == "/film/" %} aria-current="page"{% endif %}>Film</a>
+      <a href="{{ '/engineering/' | relative_url }}"{% if page.url == "/engineering/" %} aria-current="page"{% endif %}>Engineering</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ content }}
+  </main>
+  {% unless page.own_contact %}
+  <footer class="foot">
+    {% include links.html %}
+  </footer>
+  {% endunless %}
+  {% if page.url == "/film/" %}<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>{% endif %}
+</body>
 </html>
