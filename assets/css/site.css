@@ -39,13 +39,23 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Header */
 .top {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem;
   padding: 1.1rem var(--gutter);
 }
 main { flex: 1; }
 .top a { color: #fff; text-decoration: none; }
 .top a:hover, .top [aria-current] { text-decoration: underline; }
-.top-name { font-weight: 700; }
+.top-name { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+
+/* Wordmark: code characters resolve into the name (see site.js) */
+.wordmark > span { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.wordmark .ch { display: inline-block; text-align: center; }
+.wordmark .ch.code { color: var(--gold); }
+.wordmark .ch.land { animation: wm-hop .42s cubic-bezier(.3, 1.6, .5, 1); }
+.wm-end { display: inline-block; width: .12em; height: .78em; margin-left: .1em; background: var(--gold); opacity: 0; transform-origin: bottom; }
+.wordmark.run .wm-end { animation: wm-end 2.1s both; }
+@keyframes wm-hop { from { transform: translateY(-.22em) rotate(-6deg); } to { transform: none; } }
+@keyframes wm-end { 0%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleY(0); } }
 .top nav { display: flex; gap: clamp(1rem, 2.5vw, 2rem); }
 
 /* Intro */
@@ -163,6 +173,15 @@ main { flex: 1; }
 .fine { font-size: .9375rem; }
 .contact .fine { margin-top: 1.5rem; }
 
+/* Contact page: same split layout as the film page's "Say hello" */
+.contact-page { min-height: calc(100vh - 4.5rem); }
+.contact-page h1 { color: #fff; font-size: clamp(2.5rem, 5.5vw, 5rem); font-weight: 700; letter-spacing: -0.035em; }
+.contact-page .contact-lead { color: #fff; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.35; }
+.contact-page .email { font-size: clamp(1.35rem, 2.6vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; text-decoration-color: var(--gold); text-decoration-thickness: .06em; overflow-wrap: anywhere; }
+.contact-page .email:hover { color: var(--gold); }
+.contact-page .social svg { width: 30px; height: 30px; }
+.contact-page .fine { order: 3; }
+
 /* 404 */
 .plain { min-height: 70vh; padding-block: 6rem; }
 .plain h1 { margin-bottom: 1rem; color: #fff; font-size: clamp(2.25rem, 4.6vw, 4.25rem); }
@@ -174,10 +193,15 @@ main { flex: 1; }
   .screen { width: auto; margin-inline: calc(-1 * var(--gutter)); }
   .film { padding-top: 0; }
   .foot .fine { margin-left: 0; }
+  .top { column-gap: 1rem; }
+  .contact-page { min-height: 0; }
+  .contact-page .contact-body { justify-content: flex-start; }
+  .top-name { font-size: 1.3rem; }
+  .top nav { gap: .9rem; }
   .play { left: 0; bottom: 0; padding: .45rem .9rem .45rem .75rem; font-size: .9375rem; }
   .episodes { grid-template-columns: 1fr 1fr; }
   .credits div { grid-template-columns: 7.5rem 1fr; }
   .jobs { grid-template-columns: 1fr; }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .wordmark *, .wordmark.run .wm-end { animation: none !important; } }
